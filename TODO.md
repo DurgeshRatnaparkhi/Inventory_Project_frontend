@@ -1,0 +1,5 @@
+- [x] Identify the error: TypeError: data.map is not a function in manager component
+- [x] Update warehouse.service.ts to return Observable<any> for getMyWarehouses
+- [x] Update manager.component.ts to access data.content.map and check data.content.length
+- [x] Fix similar issue in order-form.component.ts for warehouses
+- [x] Test the fix by running the application

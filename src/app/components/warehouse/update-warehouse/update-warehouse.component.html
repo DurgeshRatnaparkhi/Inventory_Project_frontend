@@ -1,0 +1,125 @@
+<div class="form-wrapper">
+  <div class="form-card">
+    <h2 class="form-title">Update Warehouse</h2>
+
+    <!-- Success message -->
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <!-- Error message -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Template-driven form -->
+    <form #warehouseForm="ngForm" (ngSubmit)="Submit()">
+
+      <!-- Name -->
+      <div class="form-group">
+        <label>Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          class="form-control"
+          placeholder="Enter Warehouse Name"
+          [(ngModel)]="warehouse.name"
+          required
+          minlength="3"
+          #name="ngModel"
+        >
+        <div class="text-danger" *ngIf="name.invalid && name.touched">
+          <small *ngIf="name.errors?.['required']">Name is required.</small>
+          <small *ngIf="name.errors?.['minlength']">Minimum 3 characters required.</small>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <!-- <div class="form-group">
+        <label>Code</label>
+        <input
+          type="text"
+          id="code"
+          name="code"
+          class="form-control"
+          placeholder="Enter Warehouse Code"
+          [(ngModel)]="warehouse.code"
+          required
+          pattern="[A-Za-z0-9]{3,10}"
+          #code="ngModel"
+        >
+        <div class="text-danger" *ngIf="code.invalid && code.touched">
+          <small *ngIf="code.errors?.['required']">Code is required.</small>
+          <small *ngIf="code.errors?.['pattern']">Code must be 3–10 letters/numbers only.</small>
+        </div>
+      </div> -->
+
+      <!-- Location -->
+      <div class="form-group">
+        <label>Location</label>
+        <input
+          type="text"
+          id="location"
+          name="location"
+          class="form-control"
+          placeholder="Enter Warehouse Location"
+          [(ngModel)]="warehouse.location"
+          required
+          minlength="3"
+          #location="ngModel"
+        >
+        <div class="text-danger" *ngIf="location.invalid && location.touched">
+          <small *ngIf="location.errors?.['required']">Location is required.</small>
+          <small *ngIf="location.errors?.['minlength']">Minimum 3 characters required.</small>
+        </div>
+      </div>
+
+      <!-- City -->
+      <div class="form-group">
+        <label>City</label>
+        <input
+          type="text"
+          id="city"
+          name="city"
+          class="form-control"
+          placeholder="Enter City of Warehouse"
+          [(ngModel)]="warehouse.city"
+          required
+          minlength="2"
+          #city="ngModel"
+        >
+        <div class="text-danger" *ngIf="city.invalid && city.touched">
+          <small *ngIf="city.errors?.['required']">City is required.</small>
+          <small *ngIf="city.errors?.['minlength']">City must have at least 2 characters.</small>
+        </div>
+      </div>
+
+      <!-- State -->
+      <div class="form-group">
+        <label>State</label>
+        <input
+          type="text"
+          id="state"
+          name="state"
+          class="form-control"
+          placeholder="Enter State of Warehouse"
+          [(ngModel)]="warehouse.state"
+          required
+          minlength="2"
+          #state="ngModel"
+        >
+        <div class="text-danger" *ngIf="state.invalid && state.touched">
+          <small *ngIf="state.errors?.['required']">State is required.</small>
+          <small *ngIf="state.errors?.['minlength']">State must have at least 2 characters.</small>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="submit" class="btn-theme" [disabled]="warehouseForm.invalid">Update</button>
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,234 @@
+.login-box {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.login-box h2 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.input-box {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-box label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-box input:focus {
+  outline: none;
+  border-color: #7474e9;
+  box-shadow: 0 0 0 3px rgba(116, 116, 233, 0.1);
+}
+
+.password-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-container input {
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  color: #666;
+}
+
+.password-toggle:hover {
+  background-color: rgba(116, 116, 233, 0.1);
+  color: #7474e9;
+}
+
+.password-toggle:focus {
+  outline: none;
+  background-color: rgba(116, 116, 233, 0.2);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #7474e9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.login-btn:hover:not(:disabled) {
+  background-color: #5a5ad1;
+}
+
+.login-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.login-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.additional-options {
+  margin-bottom: 30px;
+}
+
+.forgot-password-btn {
+  background: none;
+  border: none;
+  color: #7474e9;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.forgot-password-btn:hover {
+  color: #5a5ad1;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e1e5e9;
+}
+
+.divider span {
+  background: white;
+  padding: 0 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  color: #7474e9;
+  border: 2px solid #7474e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background-color: #7474e9;
+  color: white;
+}
+
+.social-login {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.social-login p {
+  color: #666;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.social-btn.google:hover {
+  background-color: #db4437;
+  color: white;
+  border-color: #db4437;
+}
+
+.social-btn.facebook:hover {
+  background-color: #4267B2;
+  color: white;
+  border-color: #4267B2;
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    margin: 20px;
+    padding: 30px 20px;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+  }
+
+  
+}
+.invalid-input {
+  border: 2px solid red;   /* red border for empty or invalid input */
+  background-color: #ffe6e6; /* light red background */
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+

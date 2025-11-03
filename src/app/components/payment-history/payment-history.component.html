@@ -1,0 +1,45 @@
+<div class="payment-history">
+  <h2>💳 Payment History</h2>
+
+  <div *ngIf="loading" class="info-text">Loading...</div>
+  <div *ngIf="error" class="error-text">{{ error }}</div>
+
+  <table *ngIf="!loading && !error && paymentHistory.length > 0" class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Invoice No</th>
+        <th>Invoice ID</th>
+        <th>Order ID</th>
+        <th>Payment ID</th>
+      
+        <th>Amount (₹)</th>
+        <th>Payment Mode</th>
+        <th>Status</th>
+        <th>Remarks</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let payment of paymentHistory; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ payment.invoiceNo }}</td>
+        <td>{{ payment.invoiceId }}</td>
+        <td>{{ payment.orderId }}</td>
+        <td>{{ payment.paymentId }}</td>
+       
+        <td>{{ payment.amount | number:'1.2-2' }}</td>
+        <td>{{ payment.paymentMode }}</td>
+        <td [ngClass]="{'text-success': payment.status === 'SUCCESS', 'text-danger': payment.status !== 'SUCCESS'}">
+          {{ payment.status }}
+        </td>
+        <td>{{ payment.remarks }}</td>
+        <td>{{ payment.createdAt | date:'medium' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !error && paymentHistory.length === 0" class="info-text">
+    No payment history available.
+  </div>
+</div>

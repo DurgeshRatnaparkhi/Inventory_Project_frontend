@@ -1,0 +1,76 @@
+<div class="container mt-4">
+  <h2 class="mb-3 text-primary">📋 Customer List</h2>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of paginatedCustomers">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.phone }}</td>
+        <td>{{ c.address }}</td>
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="deleteCustomer(c.id)">Delete</button> &nbsp;
+          <button class="btn btn-sm btn-warning" (click)="editCustomer(c)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination Controls -->
+  <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center align-items-center">
+
+      <!-- Prev -->
+      <li class="page-item" [class.disabled]="page === 0">
+        <button class="page-link" (click)="prevPage()">Previous</button>
+      </li>
+
+      <!-- Page Numbers -->
+      <li class="page-item"
+          *ngFor="let i of [].constructor(totalPages); let idx = index"
+          [class.active]="idx === page">
+        <button class="page-link" (click)="goToPage(idx)">{{ idx + 1 }}</button>
+      </li>
+
+      <!-- Next -->
+      <li class="page-item" [class.disabled]="page === totalPages - 1">
+        <button class="page-link" (click)="nextPage()">Next</button>
+      </li>
+
+      <!-- 🔎 Jump to Page -->
+      <li class="page-item ms-3">
+        <input type="number"
+               [(ngModel)]="jumpPage"
+               class="form-control form-control-sm"
+               placeholder="Page #"
+               min="1"
+               [max]="totalPages"
+               style="width: 80px;" />
+      </li>
+      <li class="page-item">
+        <button class="btn btn-sm btn-primary ms-2" (click)="jumpToPage()">Go</button>
+      </li>
+
+    </ul>
+  </nav>
+
+  <!-- Page Info -->
+  <div class="text-center text-muted small mt-2">
+    Page {{ page + 1 }} of {{ totalPages }}
+  </div>
+
+  <!-- <div class="mt-3 text-center">
+    <button class="btn btn-danger" (click)="closeWindow()">Close</button>
+  </div> -->
+</div>

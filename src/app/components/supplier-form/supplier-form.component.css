@@ -1,0 +1,122 @@
+/* ===== Wrapper to center the form ===== */
+.form-center-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px); /* adjusts below header */
+  padding: 20px;
+}
+
+/* ===== Card Styling ===== */
+.form-card {
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  transition: transform 0.2s ease-in-out;
+   background:#e9e3e3; border:1px solid #1a1818; border-radius:12px; padding:16px;
+}
+
+.form-card:hover {
+  transform: translateY(-2px);
+}
+
+.form-card h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+/* ===== Inputs & Selects ===== */
+.input {
+  display:block; width:100%; background:#eae6e6; color:#181717;
+  border:1px solid #412dd7; border-radius:8px; padding:10px 12px; margin-bottom:12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.input:hover {
+  border-color:#3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.input:focus {
+  outline:none;
+  border-color:#3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* ===== Labels ===== */
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+  color: #444;
+}
+
+/* ===== Error & Success Messages ===== */
+.error {
+  color: #d9534f;
+  font-size: 13px;
+  margin-top: -12px;
+  margin-bottom: 12px;
+}
+
+.success {
+  color: #28a745;
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* ===== Buttons ===== */
+.btn-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}
+.btn-ghost {
+   background:transparent; 
+   color:#161616; 
+   border:1px solid #333; }
+
+.btn-ghost:hover {
+  background: #ddd;
+}
+
+.supplier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-right: 10px; /* optional spacing */
+}
+
+
+
+.history-btn {
+  /* Adjust button size and style as needed */
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}

@@ -1,0 +1,73 @@
+<div class="register-container">
+  <div class="register-box">
+    <h2>Create New Account</h2>
+    <p>Join our inventory management platform</p>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm" autocomplete="off">
+      <div class="form-section">
+        <div class="input-box">
+          <label>Full Name *</label>
+          <input type="text" [(ngModel)]="userData.name" name="fullName" required />
+        </div>
+
+        <div class="input-box">
+          <label>Email Address *</label>
+          <input type="email" [(ngModel)]="userData.email" name="email" required autocomplete="off" />
+        </div>
+
+      
+        <!-- Role -->
+          <!-- <label>Select Role</label>
+          <select class="input" [(ngModel)]="userData.role" name="role" required #role="ngModel">
+            <option value="CUSTOMER">Customer</option>
+          </select>
+          <div *ngIf="role.invalid && role.touched" class="error">
+            <span>Please select a role</span>
+          </div>
+           -->
+
+          <br>
+        <div class="input-box">
+          <label>Password *</label>
+          <div class="password-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="userData.password"
+              name="password"
+              required
+              minlength="8"
+              autocomplete="new-password"
+            />
+            <span class="eye-icon" (click)="togglePasswordVisibility()">
+              {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+            </span>
+          </div>
+          <small>Password must be at least 8 characters long</small>
+        </div>
+
+        <div class="input-box">
+          <label>Confirm Password *</label>
+          <div class="password-wrapper">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              [(ngModel)]="confirmPassword"
+              name="confirmPassword"
+              required
+              minlength="8"
+            />
+            <span class="eye-icon" (click)="toggleConfirmPasswordVisibility()">
+              {{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <br>
+      <div class="form-actions">
+        <button type="button" class="btn secondary" (click)="goBack()">Back to Login</button>
+        <button type="submit" class="btn primary" [disabled]="isSubmitting">
+          {{ submitButtonText }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

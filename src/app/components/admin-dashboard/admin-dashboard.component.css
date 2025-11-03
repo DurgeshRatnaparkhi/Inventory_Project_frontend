@@ -1,0 +1,249 @@
+/* Layout */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  background: #efe5e5; /* YT dark */
+  color: #2c87d1;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 16px 12px;
+  background: #0f0f0f;
+  border-right: 1px solid #222;
+}
+.sidebar-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 6px 8px 16px;
+}
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  color: #e4e4e4;
+}
+.sidebar li:hover { background: #272727; }
+.sidebar li.active { background: #373737; }
+
+/* Main */
+.main-content { padding: 20px; }
+.admin-header {
+  background: #1d1d1d; border: 1px solid #222; border-radius: 12px;
+  padding: 16px; margin-bottom: 16px;
+}
+.header-content { display: flex; align-items: center; justify-content: space-between; }
+.logout-btn { background: #f11111; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+.logout-btn:hover { opacity: .9; }
+
+/* Cards / stats */
+.stats-section { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+.stat-card {
+  background: #181818; border: 1px solid #222; padding: 16px; border-radius: 12px;
+}
+.stat-number { font-size: 28px; font-weight: 800; }
+
+/* Users table */
+.users-section .section-header { display:flex; align-items:center; justify-content:space-between; }
+.users-table table { width:100%; border-collapse: collapse; }
+.users-table th, .users-table td { padding: 10px 12px; border-bottom: 1px solid #2a2a2a; }
+.users-table thead th { background:#161616; text-align:left; }
+
+/* Buttons */
+.btn { padding: 8px 14px; border-radius: 8px; cursor:pointer; }
+.btn-primary { background:#3b82f6; color:#fff; border:0; }
+.btn-primary10 { background:#3b82f6; color:#fff; border:0; margin-left: 5000; border: #0f0f0f;}
+.btn-secondary { background:#64748b; color:#fff; border:0; }
+.btn-ghost { background:transparent; color:#161616; border:1px solid #333; }
+.btn-small { padding: 6px 10px; border-radius: 6px; cursor:pointer; }
+.view-btn { background:#10b981; color:#fff; border:0; }
+.delete-btn { background:#ef4444; color:#fff; border:0; }
+.export-btn { background:#06b6d4; color:#fff; border:0; }
+.clear-btn { background:#f59e0b; color:#161616; border:0; }
+.btn-theme {
+  background-color: #8e6cc4;
+  border: none;
+  color: white;
+  padding: 7px;
+  font-size: 1rem;
+  border-radius: 6px;
+  flex: 1;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-theme:hover {
+  background-color: #49b815;
+}
+
+/* Forms */
+.form-card {
+  max-width: 560px;
+  margin: 0;
+  background:#e9e3e3; border:1px solid #1a1818; border-radius:12px; padding:16px;
+}
+.input {
+  display:block; width:100%; background:#eae6e6; color:#181717;
+  border:1px solid #412dd7; border-radius:8px; padding:10px 12px; margin-bottom:12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.input:hover {
+  border-color:#3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+.input:focus {
+  outline:none;
+  border-color:#3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* Modal */
+.modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; }
+.modal-content { background:#181818; border:1px solid #222; border-radius:12px; width:420px; max-width:90vw; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid #222; }
+.modal-body { padding:16px; }
+.close-btn { background:transparent; border:0; color:#e4e4e4; font-size:22px; cursor:pointer; }
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin: 2px 0 6px 0;
+  display: block;
+}
+
+.btn-row {
+  display: flex;
+  
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.form-center-wrapper {
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* vertical center */
+  min-height: calc(100vh - 100px); /* adjust if you have a header */
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-card {
+  width: 100%;          /* take full width of wrapper */
+  max-width: 720px;     /* increase max width */
+  background: #e9e3e3;
+  border: 1px solid #1a1818;
+  border-radius: 12px;
+  padding: 24px;        /* more padding for spacious look */
+  box-sizing: border-box;
+}
+
+/* Center the supplier form container */
+.supplier-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Optional: limit max width for better appearance */
+.supplier-form-container > * {
+  max-width: 720px;
+  width: 100%;
+}
+
+.btn-explore {
+  background-color: #ffc107; /* Bootstrap yellow */
+  color: #212529;
+  border: none;
+}
+
+.btn-clear {
+  background-color: #dc3545; /* Bootstrap red */
+  color: white;
+  border: none;
+}
+
+/* Make sure the main content area is relatively positioned */
+.main-content {
+  position: relative;
+}
+
+/* Home button fixed to top-left inside main content */
+.home-btn {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  z-index: 1000;
+  background-color: #ffffff;
+  border: none;
+  color: #000;
+  font-size: 1rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.home-btn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+/* Wrap both top buttons (HOME + HISTORY) */
+.top-buttons {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 20px;
+}
+
+/* Reuse existing home button */
+.home-btn {
+  background-color: #ffffff;
+  border: none;
+  color: #000;
+  font-size: 1rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.home-btn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+/* History button styling (top-right) */
+.history-btn {
+  background-color: #00e1ff;
+  border: none;
+  color: #000;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.history-btn:hover {
+  background-color: #00c9e6;
+  transform: translateY(-1px);
+}

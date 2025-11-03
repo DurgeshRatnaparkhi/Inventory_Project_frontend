@@ -1,0 +1,343 @@
+<div class="admin-layout">
+  <!-- ===== Sidebar ===== -->
+  <nav class="sidebar">
+    <h2 class="sidebar-title">Admin</h2>
+    <ul>
+      <li (click)="setSection('dashboard')" [class.active]="activeSection==='dashboard'">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </li>
+      <li (click)="setSection('add-product')" [class.active]="activeSection==='add-product'">
+        <i class="fas fa-box"></i><span>Add Product</span>
+      </li>
+      <li (click)="setSection('add-category')" [class.active]="activeSection==='add-category'">
+        <i class="fas fa-tags"></i><span>Add Category</span>
+      </li>
+      <li (click)="setSection('add-supplier')" [class.active]="activeSection==='add-supplier'">
+        <i class="fas fa-truck"></i><span>Add Supplier</span>
+      </li>
+      <li (click)="setSection('add-role')" [class.active]="activeSection==='add-role'">
+        <i class="fas fa-user-plus"></i><span>Add User</span>
+      </li>
+      <li routerLink="/get-warehouse" routerLinkActive="active">
+        <i class="fas fa-warehouse"></i><span>Warehouses</span>
+      </li>
+      <li> <button class="btn btn-success w-100" routerLink="/purchase-invoice/list">Purchase Invoices</button></li>
+      <li><button class="btn btn-outline-success w-100" routerLink="/purchase-invoice/create">
+        + Add Purchase Invoice
+      </button></li>
+       <!-- <li routerLink="/customer" routerLinkActive="active">
+        <i class="fas fa-warehouse"></i><span>CUSTOMER</span> -->
+    </ul>
+  </nav>
+
+  <!-- ===== Main Content ===== -->
+  <div class="main-content">
+    <!-- Header -->
+    <div class="admin-header">
+      <div class="header-content">
+        <div>
+          <h1>👨‍💼 Admin Dashboard</h1>
+          <p *ngIf="activeSection==='dashboard'">Manage registered users and system data</p>
+          <p *ngIf="activeSection==='add-product'">Add a new product</p>
+          <p *ngIf="activeSection==='add-category'">Add a new category</p>
+          <p *ngIf="activeSection==='add-supplier'">Add a new supplier</p>
+          <p *ngIf="activeSection==='add-role'">{{ editMode ? 'Update User' : 'Register User' }}</p>
+        </div>
+        <button class="btn logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <!-- ===== Dashboard ===== -->
+      <ng-container *ngIf="activeSection==='dashboard'">
+        <div class="quick-links mt-3">
+          <h3>Quick Actions</h3>
+          <div class="link-buttons">
+            <a routerLink="/admin/products" class="btn btn-primary me-2">📦 Manage Products</a>
+            <a routerLink="/admin/categories" class="btn btn-primary me-2">🗂 Manage Categories</a>
+            <a routerLink="/admin/users" class="btn btn-primary me-2">👤 Manage Users</a>
+            <a routerLink="/suppliers" class="btn btn-primary me-2">👨‍💼 Manage Suppliers</a>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-section mt-4">
+          <div class="stat-card">
+            <h3>Total Products</h3>
+            <p class="stat-number">{{ productCount }}</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Categories</h3>
+            <p class="stat-number">{{ categoryCount }}</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <p class="stat-number">{{ users.length }}</p>
+          </div>
+        </div>
+
+
+        <!-- Users Table -->
+        <!-- <div class="users-section mt-4">
+          <div class="section-header d-flex justify-content-between align-items-center">
+            <h2>Registered Users</h2>
+            <div class="d-flex align-items-center gap-3">
+              <div class="search-bar d-flex align-items-center">
+                <input
+                  type="text"
+                  placeholder="Search users..."
+                  [(ngModel)]="searchTerm"
+                  (input)="filterUsers()"
+                  class="search-input" />
+                <i class="fas fa-search"></i>
+              </div>
+              <button class="btn btn-explore" (click)="exportData()">Exploar Data</button>
+              <button class="btn btn-clear" (click)="clearAllData()">Clear Data</button>
+            </div>
+          </div>
+
+          <div class="users-table" *ngIf="users.length > 0; else noUsers">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of filteredUsers">
+                  <td>{{ user.id }}</td>
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.role }}</td>
+                  <td>
+                    <button class="btn-small" (click)="editUser(user)">Edit</button>
+                    <button class="btn-small delete-btn" (click)="deleteUser(user.id)">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div> -->
+          <!-- <ng-template #noUsers>
+            <div class="no-users">
+              <p>No users registered yet.</p>
+            </div>
+          </ng-template>
+        </div> -->
+      </ng-container>
+
+      <!-- ===== Add Product ===== -->
+      <ng-container *ngIf="activeSection==='add-product'">
+        <!-- 🏠 HOME BUTTON -->
+          <button class="btn btn-light mb-3 shadow-sm" (click)="home()" style="font-size: 1rem;">🏠 HOME</button>
+        <div class="form-center-wrapper">
+          <form (ngSubmit)="saveProduct()" #productForm="ngForm" class="card form-card">
+            <h2 class="mb-3">Add Product</h2>
+
+            <!-- Name -->
+            <label>Name</label>
+            <input class="input" type="text" [(ngModel)]="newProduct.name" name="name" required minlength="2"
+              #pname="ngModel" />
+            <div *ngIf="pname.invalid && pname.touched" class="error">
+              <span *ngIf="pname.errors?.['required']">Enter name</span>
+              <span *ngIf="pname.errors?.['minlength']">Name must be at least 2 characters</span>
+            </div>
+
+            <!-- Description -->
+            <label>Description</label>
+            <textarea class="input" rows="3" [(ngModel)]="newProduct.description" name="description" required
+              minlength="5" #desc="ngModel"></textarea>
+            <div *ngIf="desc.invalid && desc.touched" class="error">
+              <span *ngIf="desc.errors?.['required']">Enter description</span>
+              <span *ngIf="desc.errors?.['minlength']">Description must be at least 5 characters</span>
+            </div>
+
+            <!-- SKU -->
+            <!-- <label>SKU</label>
+            <input class="input" type="text" [(ngModel)]="newProduct.sku" name="sku" required minlength="3" #sku="ngModel" />
+            <div *ngIf="sku.invalid && sku.touched" class="error">
+              <span *ngIf="sku.errors?.['required']">Enter SKU</span>
+              <span *ngIf="sku.errors?.['minlength']">SKU must be at least 3 characters</span>
+            </div> -->
+
+            <!-- Price -->
+            <label>Price (₹)</label>
+            <input class="input" type="number" min="1" step="0.01" [(ngModel)]="newProduct.price" name="price" required
+              #price="ngModel" />
+            <div *ngIf="price.invalid && price.touched" class="error">
+              <span *ngIf="price.errors?.['required']">Enter price</span>
+              <span *ngIf="price.errors?.['min']">Price must be greater than 0</span>
+            </div>
+
+            <!-- Quantity -->
+            <label>Quantity</label>
+            <input class="input" type="number" min="0" step="1" [(ngModel)]="newProduct.stock" name="stock" required
+              #stock="ngModel" />
+            <div *ngIf="stock.invalid && stock.touched" class="error">
+              <span *ngIf="stock.errors?.['required']">Enter quantity</span>
+              <span *ngIf="stock.errors?.['min']">Quantity cannot be negative</span>
+            </div>
+
+            <!-- Category Dropdown -->
+            <label>Category</label>
+            <select class="input" [(ngModel)]="newProduct.categoryId" name="categoryId" required #categoryId="ngModel">
+              <option [ngValue]="0" disabled>Select category</option>
+              <option *ngFor="let cat of categories" [ngValue]="cat.id">{{ cat.name }}</option>
+            </select>
+            <div *ngIf="categoryId.invalid && categoryId.touched" class="error">
+              Please select a category
+            </div>
+
+            <!-- Warehouse Dropdown -->
+            <label>Warehouse</label>
+            <select class="input" [(ngModel)]="newProduct.warehouseId" name="warehouseId" required
+              #warehouseId="ngModel">
+              <option [ngValue]="0" disabled>Select warehouse</option>
+              <option *ngFor="let wh of warehouses" [ngValue]="wh.id">{{ wh.name }}</option>
+            </select>
+            <div *ngIf="warehouseId.invalid && warehouseId.touched" class="error">
+              Please select a warehouse
+            </div>
+            <!-- Supplier Dropdown -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Supplier</label>
+              <select class="input" [(ngModel)]="newProduct.supplierId" name="supplierId" required
+                #supplierId="ngModel">
+                <option [ngValue]="0" disabled>Select supplier</option>
+                <option *ngFor="let s of suppliers" [ngValue]="s.id">{{ s.name }}</option>
+              </select>
+              <div *ngIf="supplierId.invalid && supplierId.touched" class="error">
+                Please select a supplier
+              </div>
+            </div>
+
+
+
+
+            <!-- Buttons -->
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" [disabled]="productForm.invalid">Save Product</button>
+              <button class="btn btn-ghost" type="button" (click)="setSection('dashboard')">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+
+      <!-- ===== Add Category ===== -->
+      <ng-container *ngIf="activeSection==='add-category'">
+        <!-- 🏠 HOME BUTTON -->
+          <button class="btn btn-light mb-3 shadow-sm" (click)="home()" style="font-size: 1rem;">🏠 HOME</button>
+        <div class="form-center-wrapper">
+          <form (ngSubmit)="saveCategory()" #categoryForm="ngForm" class="form-card">
+            <h2 class="mb-3">Add Category</h2>
+            <label>Category Name</label>
+            <input class="input" type="text" [(ngModel)]="newCategory.name" name="catName" required minlength="2"
+              #catName="ngModel" />
+            <div *ngIf="catName.invalid && catName.touched" class="error">
+              <span *ngIf="catName.errors?.['required']">Enter category name</span>
+              <span *ngIf="catName.errors?.['minlength']">Category name must be at least 2 characters</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" [disabled]="categoryForm.invalid">Save Category</button>
+              <button class="btn btn-ghost" type="button" (click)="setSection('dashboard')">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+
+      <!-- ===== Add Supplier ===== -->
+      <ng-container *ngIf="activeSection==='add-supplier'">
+        <!-- 🏠 HOME BUTTON -->
+          <button class="btn btn-light mb-3 shadow-sm" (click)="home()" style="font-size: 1rem;">🏠 HOME</button>
+        <app-supplier-form></app-supplier-form>
+      </ng-container>
+
+
+
+
+      <!-- ===== Add User ===== -->
+      <ng-container *ngIf="activeSection==='add-role'">
+        <!-- 🏠 HOME BUTTON -->
+          <button class="btn btn-light mb-3 shadow-sm" (click)="home()" style="font-size: 1rem;">🏠 HOME</button>
+        <form (ngSubmit)="registerUser()" #userForm="ngForm" style="margin-left: 20%;" class="form-card">
+          <h2>{{ editMode ? '✏️ Update User' : ' Register User with Role' }}</h2>
+ 
+          <!-- Name -->
+           <label>Name</label>  
+          <input class="input" type="text" [(ngModel)]="newUser.name" name="name" placeholder="Full Name" required
+            #name="ngModel" />
+          <div *ngIf="name.invalid && name.touched" class="error">
+            <span *ngIf="name.errors?.['required']">Enter full name</span>
+          </div>
+ 
+          <!-- Email -->
+           <label>Email</label>
+          <input class="input" type="email" [(ngModel)]="newUser.email" name="gmail" placeholder="Email" required
+            [readonly]="editMode" #gmail="ngModel" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" />
+ 
+          <div *ngIf="gmail.invalid && gmail.touched" class="error">
+            <span *ngIf="gmail.errors?.['required']">Enter email</span>
+            <span *ngIf="gmail.errors?.['email']">Enter a valid email</span>
+            <span *ngIf="gmail.errors?.['pattern']"> Email must be in format: user{{'@'}}example.com</span>
+          </div>
+
+        
+ 
+          <!-- Password (only when creating new user) -->
+           
+          <ng-container *ngIf="!editMode">
+            <label>Password</label>
+            <input class="input" type="password" [(ngModel)]="newUser.password" name="password" placeholder="Password"
+              required minlength="6" pattern='^(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>]).{6,}$' #password="ngModel" />
+ 
+            <div *ngIf="password.invalid && password.touched" class="error">
+              <span *ngIf="password.errors?.['required']">Enter password</span>
+              <span *ngIf="password.errors?.['minlength']">
+                Password must be at least 6 characters
+              </span>
+              <span *ngIf="password.errors?.['pattern']">
+                Must include at least one number and one special character
+              </span>
+            </div>
+          </ng-container>
+ 
+ 
+          <!-- Role -->
+           <label>Select Role</label>
+          <select class="input" [(ngModel)]="newUser.role" name="role" required #role="ngModel">
+            <option value="MANAGER">Manager</option>
+            <!-- <option value="CUSTOMER">Customer</option> -->
+          </select>
+          <div *ngIf="role.invalid && role.touched" class="error">
+            <span>Please select a role</span>
+          </div>
+          
+             <!-- Warehouse Dropdown -->
+            <label>Warehouse</label>
+            <select class="input" [(ngModel)]="newUser.warehouseId" name="warehouseId" required #warehouseId="ngModel">
+  <option [ngValue]="0" disabled>Select warehouse</option>
+  <option *ngFor="let wh of warehouses" [ngValue]="wh.id">{{ wh.name }}</option>
+</select>
+
+  
+<!-- 
+            <div *ngIf="warehouseId.invalid && warehouseId.touched" class="error">
+              Please select a warehouse
+            </div> -->
+ 
+          <!-- Buttons -->
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" [disabled]="userForm.invalid">
+              {{ editMode ? 'Update' : 'Register' }}
+            </button>
+            <button class="btn btn-ghost" type="button" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </form>
+      </ng-container>
+ 
+    </div>
+  </div>
+</div>

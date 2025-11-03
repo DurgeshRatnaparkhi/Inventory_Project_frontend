@@ -1,0 +1,257 @@
+.register-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.register-box {
+  max-width: 800px;
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  margin: 20px 0;
+}
+
+.register-box h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.register-box > p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+.form-section {
+  margin-bottom: 40px;
+  padding: 30px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  border-left: 4px solid #7474e9;
+}
+
+.input-box {
+  margin-bottom: 25px;
+}
+
+.input-box label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.input-box input,
+.input-box select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background: white;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  outline: none;
+  border-color: #7474e9;
+  box-shadow: 0 0 0 3px rgba(116, 116, 233, 0.1);
+}
+
+.input-box small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  flex: 1;
+  padding-right: 40px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  font-size: 1.1rem;
+  color: #888;
+  cursor: pointer;
+  user-select: none;
+}
+
+.eye-icon:hover {
+  color: #333;
+}
+
+.form-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.btn {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.btn.primary {
+  background-color: #7474e9;
+  color: white;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background-color: #5a5ad1;
+  transform: translateY(-2px);
+}
+
+.btn.primary:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.btn.secondary {
+  background-color: transparent;
+  color: #7474e9;
+  border: 2px solid #7474e9;
+}
+
+.btn.secondary:hover {
+  background-color: #7474e9;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Styles for role select */
+.input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background: white;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #7474e9;
+  box-shadow: 0 0 0 3px rgba(116, 116, 233, 0.1);
+}
+
+.error {
+  color: #d9534f;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .register-box {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 10px;
+  }
+
+  .register-box h2 {
+    font-size: 2rem;
+  }
+
+  .form-section {
+    padding: 15px;
+  }
+}
+
+/* Styles for the role select dropdown in register component */
+.role-select-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.role-select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background: white;
+}
+
+.role-select:focus {
+  outline: none;
+  border-color: #7474e9;
+  box-shadow: 0 0 0 3px rgba(116, 116, 233, 0.1);
+}
+
+.role-select-error {
+  color: #d9534f;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+

@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <h2 class="mb-3">📂 Manage Categories</h2>
+  <p class="text-muted mb-4">Organize your inventory with categories and subcategories.</p>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let category of categories">
+      <div class="card h-100 shadow-sm category-card border-primary">
+        <div class="card-body text-center">
+          <div class="category-icon fs-1 mb-2">{{ category.icon }}</div>
+          <h5 class="card-title">{{ category.name }}</h5>
+          <p class="card-text">{{ category.description }}</p>
+          <span class="badge bg-primary">{{ category.count }} items</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Category Card -->
+    <div class="col">
+      <div class="card h-100 shadow-sm text-center add-category border-success">
+        <h5 class="card-title">Add New Category</h5>
+        <div class="card-body d-flex flex-column justify-content-center align-items-center">
+          <div class="category-icon fs-1 mb-2">➕</div>
+          <p class="card-text">Create a new category</p>
+          <button class="btn btn-success btn-sm mt-2" (click)="openAddCategoryModal()">Add Category</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

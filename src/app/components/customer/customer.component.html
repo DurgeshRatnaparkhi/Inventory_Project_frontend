@@ -1,0 +1,94 @@
+<button class="btn-home-left" (click)="home()">🏠 HOME</button>
+<div class="form-card">
+  <div class="btn-group mb-3"></div>
+
+  <h2>Add Customer</h2>
+  <form (ngSubmit)="addCustomer()" #customerForm="ngForm">
+    
+    <!-- Name -->
+    <div>
+      <label>Name</label>
+      <input
+        type="text"
+        [(ngModel)]="customer.name"
+        name="name"
+        required
+        minlength="3"
+        maxlength="50"
+        #name="ngModel"
+      />
+      <div *ngIf="name.invalid && name.touched" class="text-danger small mt-1">
+        <span *ngIf="name.errors?.['required']">Name is required</span>
+        <span *ngIf="name.errors?.['minlength']">Name must be at least 3 characters</span>
+        <span *ngIf="name.errors?.['maxlength']">Name cannot exceed 50 characters</span>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div>
+      <label>Email</label>
+      <input
+        type="email"
+        [(ngModel)]="customer.email"
+        name="email"
+        required
+        pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+        #email="ngModel"
+      />
+      <div *ngIf="email.invalid && email.touched" class="text-danger small mt-1">
+        <span *ngIf="email.errors?.['required']">Email is required</span>
+        <span *ngIf="email.errors?.['pattern']">
+  Enter a valid email (ex: user&#64;example.com)
+</span>
+
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div>
+      <label>Phone</label>
+      <input
+        type="text"
+        [(ngModel)]="customer.phone"
+        name="phone"
+        required
+        pattern="^[0-9]{10}$"
+        #phone="ngModel"
+      />
+      <div *ngIf="phone.invalid && phone.touched" class="text-danger small mt-1">
+        <span *ngIf="phone.errors?.['required']">Phone number is required</span>
+        <span *ngIf="phone.errors?.['pattern']">Enter a valid 10-digit mobile number</span>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div>
+      <label>Address</label>
+      <input
+        type="text"
+        [(ngModel)]="customer.address"
+        name="address"
+        required
+        minlength="5"
+        maxlength="200"
+        #address="ngModel"
+      />
+      <div *ngIf="address.invalid && address.touched" class="text-danger small mt-1">
+        <span *ngIf="address.errors?.['required']">Address is required</span>
+        <span *ngIf="address.errors?.['minlength']">Address must be at least 5 characters</span>
+        <span *ngIf="address.errors?.['maxlength']">Address cannot exceed 200 characters</span>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="button-group">
+      <button 
+        type="submit" 
+        (click)="addCustomer()" 
+        [disabled]="customerForm.invalid">
+        Save Customer
+      </button>
+      <button class="btn btn-ghost" type="button" (click)="resetForm()">Cancel</button>
+    </div>
+  </form>
+</div>

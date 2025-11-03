@@ -1,0 +1,117 @@
+<div class="container mt-4">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-primary text-white rounded-top-4 d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">
+        <i class="bi bi-file-earmark-text me-2"></i>Purchase Invoice List
+      </h3>
+
+      <!--  Search Box -->
+      <div class="d-flex align-items-center">
+        <input
+          type="text"
+          class="form-control form-control-sm"
+          placeholder="Search invoices..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearchChange()"
+          style="width: 250px;"
+        />
+      </div>
+    </div>
+
+    <div class="card-body bg-light rounded-bottom-4">
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle text-center mb-0">
+          <thead class="table-primary text-dark">
+            <tr>
+              <th>#</th>
+              <th>Invoice No</th>
+              <th>Supplier</th>
+              <th>Date</th>
+              <th>Payment Status</th>
+              <th>Subtotal (₹)</th>
+              <th>Tax (₹)</th>
+              <th>Grand Total (₹)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let invoice of invoices; let i = index" class="bg-white shadow-sm">
+              <td>{{ (page * size) + i + 1 }}</td>
+              <td class="fw-semibold text-primary">{{ invoice.invoiceNo }}</td>
+              <td>{{ invoice.supplierName }}</td>
+              <td>{{ invoice.date | date:'dd-MM-yyyy' }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="invoice.paymentStatus === 'PAID' ? 'bg-success' : 'bg-danger'"
+                >
+                  {{ invoice.paymentStatus }}
+                </span>
+              </td>
+              <td>{{ invoice.subtotal | number:'1.2-2' }}</td>
+              <td>{{ invoice.tax | number:'1.2-2' }}</td>
+              <td class="fw-bold text-success">{{ invoice.grandTotal | number:'1.2-2' }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-success me-1" (click)="downloadPdf(invoice)">
+                  <i class="bi bi-file-earmark-pdf"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary" (click)="sendEmail(invoice)">
+                  <i class="bi bi-envelope-fill"></i>
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="!invoices || invoices.length === 0">
+              <td colspan="9" class="text-muted py-4">
+                <i class="bi bi-inbox me-2"></i>No invoices found.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="d-flex align-items-center justify-content-center mt-3 gap-2 flex-wrap">
+        <button class="btn btn-outline-primary btn-sm" (click)="prevPage()" [disabled]="page === 0">
+          Previous
+        </button>
+
+        <button
+          *ngFor="let p of pages"
+          class="btn btn-sm"
+          [ngClass]="page === p ? 'btn-success text-white' : 'btn-outline-primary'"
+          (click)="goToPage(p)"
+        >
+          {{ p + 1 }}
+        </button>
+
+        <button
+          class="btn btn-outline-primary btn-sm"
+          (click)="nextPage()"
+          [disabled]="page >= totalPages - 1"
+        >
+          Next
+        </button>
+
+        <!-- Jump to Page -->
+        <div class="d-flex align-items-center gap-1">
+          <input
+            type="number"
+            class="form-control form-control-sm"
+            placeholder="Page #"
+            style="width: 80px;"
+            [(ngModel)]="jumpPage"
+            min="1"
+            [max]="totalPages"
+          />
+          <button class="btn btn-primary btn-sm" (click)="jumpToPage()">Go</button>
+        </div>
+      </div>
+
+      <div class="text-center mt-2">
+        Page {{ page + 1 }} of {{ totalPages }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.category-icon {
+  font-size: 2.5rem;
+}
+
+.category-card {
+  background-color: #f8f9fa;
+  border-left: 4px solid #0d6efd;
+  transition: transform 0.2s ease-in-out;
+}
+
+.category-card:hover {
+  transform: scale(1.02);
+  background-color: #eef4ff;
+}
+
+.add-category {
+  background-color: #e6f4ea;
+  border-left: 4px solid #198754;
+}
+
+.add-category:hover {
+  background-color: #d1f7da;
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 0.85rem;
+}

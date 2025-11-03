@@ -1,0 +1,70 @@
+<div class="container mt-4">
+ 
+  <!-- Loading message -->
+  <div *ngIf="loading" class="alert alert-info text-center">
+    ⏳ Loading invoice...
+  </div>
+ 
+  <!-- Invoice details -->
+  <div *ngIf="!loading && invoice">
+    <h2 class="text-primary text-center">🧾 Invoice #{{ invoice.invoiceNo }}</h2>
+ 
+    <p><strong>Customer:</strong> {{ invoice.customerName || invoice.supplierName }}</p>
+    <p><strong>Customer Email:</strong> {{ invoice.customerEmail }}</p>
+    <p><strong>Date:</strong> {{ invoice.createdAt | date:'medium' }}</p>
+ 
+    <table class="table table-bordered mt-3">
+      <thead class="table-primary">
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of invoice.products">
+          <td>{{ p.productName }}</td>
+          <td>{{ p.quantity }}</td>
+          <td>₹{{ p.unitPrice.toFixed(2) }}</td>
+          <td>₹{{ p.totalAmount.toFixed(2) }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="text-end fw-bold">Sub Total</td>
+          <td>₹{{ invoice.subtotal.toFixed(2) }}</td>
+        </tr>
+        <tr>
+          <td colspan="3" class="text-end fw-bold">taxes(18%)</td>
+          <td>₹{{ invoice.tax.toFixed(2) }}</td>
+        </tr>
+        <tr>
+          <td colspan="3" class="text-end fw-bold">Grand Total</td>
+          <td class="fw-bold">₹{{ invoice.grandTotal.toFixed(2) }}</td>
+        </tr>
+      </tfoot>
+    </table>
+ 
+    <div class="text-center mt-3">
+      <button class="btn btn-success me-2" (click)="generatePDF()">📄 Download PDF</button>
+      <button class="btn btn-primary" (click)="sendEmail()">📧 Send Email</button>
+      <button class="btn btn-success me-2" style="margin: 1%;" (click)="payWithRazorpay()" [disabled]="invoice?.paymentStatus === 'PAID' || invoice?.paymentStatus === 'SUCCESS'">
+        💳 Pay with Razorpay
+      </button>
+      <button class="btn btn-primary" (click)="payCash()" [disabled]="invoice?.paymentStatus === 'PAID' || invoice?.paymentStatus === 'SUCCESS'">
+        💵 Mark as Paid (Cash)
+      </button>
+    </div>
+  </div>
+ 
+  <!-- <button class="btn btn-primary btn-lg" (click)="payWithRazorpay()">
+  💳 Pay with Razorpay
+</button>
+<button class="btn btn-warning me-2" (click)="payCash()">
+  💵 Mark as Paid (Cash)
+</button> -->
+ 
+ 
+</div>
+ 

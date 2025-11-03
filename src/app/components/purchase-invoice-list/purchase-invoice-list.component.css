@@ -1,0 +1,132 @@
+/* ====== Page Layout ====== */
+.container {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.table-wrapper {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ====== Table Card ====== */
+.table-card {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.table-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ====== Header Styling ====== */
+.supplier-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px 0;
+}
+
+.table-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+/* ====== History Button ====== */
+.history-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.history-btn:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* ====== Table Styling ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+th {
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: 600;
+}
+
+tr:hover {
+  background-color: #f7f7f7;
+}
+
+/* ====== Buttons inside Table ====== */
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #222;
+  border: 1px solid #333;
+}
+
+.btn-ghost:hover {
+  background: #ddd;
+}
+
+/* ====== Responsive Adjustments ====== */
+@media (max-width: 768px) {
+  .supplier-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .history-btn {
+    align-self: flex-end;
+  }
+}

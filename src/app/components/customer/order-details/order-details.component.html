@@ -1,0 +1,101 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-primary fw-bold">📦 Order Details</h2>
+
+  <!-- Input box for manual orderId -->
+  <div class="input-group mb-1 w-50 mx-auto">
+    <input 
+      type="number" 
+      [(ngModel)]="orderId" 
+      class="form-control shadow-sm rounded-start" 
+      placeholder="🔎 Enter Order ID">
+    <button class="btn btn-primary px-4 shadow-sm" (click)="getOrder()">Fetch</button>
+  </div>
+
+  <!-- Show order details -->
+  <div *ngIf="order" class="card shadow-lg border-0 rounded-3">
+    <div class="card-body">
+      <h4 class="card-title text-success mb-3">Order #{{ order.orderNo }}</h4>
+      <p><strong>Status:</strong> 
+        <span class="badge" 
+              [ngClass]="{'bg-success': order.status==='CONFIRMED', 'bg-warning': order.status==='PENDING', 'bg-danger': order.status==='CANCELLED'}">
+          {{ order.status }}
+        </span>
+      </p>
+      <p><strong>Date:</strong> {{ order.createdAt | date:'medium' }}</p>
+
+      <hr class="text-muted">
+
+      <h5 class="text-primary">👤 Customer Info</h5>
+      <p><strong>Name:</strong> {{ order.customerName || 'N/A' }}</p>
+
+      <hr class="text-muted">
+
+      <h5 class="text-primary">🛒 Product Info</h5>
+      <table class="table table-hover table-bordered align-middle mt-3 shadow-sm">
+        <thead class="table-primary text-center">
+          <tr>
+            <th>Product</th>
+            <th>Quantity Ordered</th>
+            <th>Warehouse</th>
+            <th>Available Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of order.items" class="text-center">
+            <td>{{ item.productName }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.warehouseName }}</td>
+            <td>
+              <span [ngClass]="{'text-success fw-bold': item.availableStock > 0, 'text-danger fw-bold': item.availableStock === 0}">
+                {{ item.availableStock }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="mt-4 text-center">
+    <button class="btn btn-secondary px-4 me-2 shadow-sm rounded-pill" (click)="close()">Close</button>
+
+    <button *ngIf="order?.status === 'CONFIRMED'" 
+            class="btn btn-danger px-4 shadow-sm rounded-pill" 
+            (click)="cancelOrder()">
+      ❌ Cancel Order
+    </button>
+
+    <!-- Future update button -->
+    
+<!-- order-details.component.html -->
+<button *ngIf="order?.status === 'CONFIRMED'" 
+        class="btn btn-warning ms-2" 
+        (click)="goToUpdateOrder()">
+  ✏️ Update Order
+</button>
+
+ <!-- ✅ Generate Invoice button -->
+  <button *ngIf="order?.status === 'CONFIRMED'" 
+          class="btn btn-success ms-2" 
+          (click)="generateInvoice()">
+    🧾 Generate Invoice
+  </button>
+
+   <div class="text-end mt-3" *ngIf="order">
+ 
+</div>
+
+   
+  </div>
+
+  <!-- Show warning if no order -->
+  <div *ngIf="!order" class="alert alert-warning mt-4 text-center shadow-sm w-50 mx-auto">
+    ⚠️ No order found for ID <strong>{{ orderId }}</strong>
+  </div>
+
+    
+
+
+  
+</div>

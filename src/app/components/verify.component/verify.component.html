@@ -1,0 +1,102 @@
+<div class="container d-flex justify-content-center align-items-center mt-5">
+  <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+    <h3 class="card-title text-center mb-4 text-success fw-bold">Verify OTP</h3>
+
+    <!-- Email (read-only) -->
+    <div class="mb-3">
+      <label for="email" class="form-label fw-semibold">Email</label>
+      <input
+        type="email"
+        id="email"
+        [(ngModel)]="email"
+        class="form-control text-center"
+        readonly
+      />
+    </div>
+
+    <!-- Countdown Timer -->
+    <div class="text-center mb-3" *ngIf="!otpExpired">
+      <small class="text-danger fw-semibold">
+        OTP expires in:
+        {{ minutesLeft }}:
+        {{ secondsLeft < 10 ? '0' + secondsLeft : secondsLeft }}
+      </small>
+    </div>
+
+    <!-- Expiration Message -->
+    <div class="text-center mb-3" *ngIf="otpExpired">
+      <small class="text-danger fw-semibold">
+        OTP has expired. Please request a new one.
+      </small>
+    </div>
+
+    <!-- Inline Alert Messages -->
+    <div *ngIf="successMessage" class="alert alert-success text-center py-2" role="alert">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger text-center py-2" role="alert">
+      {{ errorMessage }}
+    </div>
+
+    <!-- OTP Input -->
+    <div class="mb-4">
+      <label for="otp" class="form-label fw-semibold">OTP</label>
+      <input
+        type="text"
+        id="otp"
+        [(ngModel)]="otp"
+        class="form-control text-center fw-bold"
+        placeholder="Enter OTP"
+      />
+    </div>
+
+    <!-- Verify Button -->
+    <div class="d-grid">
+      <button
+        class="btn btn-success btn-lg"
+        (click)="onVerifyOtp()"
+        [disabled]="otpExpired || !otp"
+      >
+        Verify OTP
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- OTP Verified Modal -->
+<div class="modal fade" id="otpSuccessModal" tabindex="-1" aria-labelledby="otpSuccessLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center border-success">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="otpSuccessLabel">OTP Verified</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body fs-5">
+        ✅ Your OTP has been successfully verified!
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" id="otpSuccessOkBtn" data-bs-dismiss="modal">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTP Error Modal -->
+<div class="modal fade" id="otpErrorModal" tabindex="-1" aria-labelledby="otpErrorLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center border-danger">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title" id="otpErrorLabel">Invalid or Expired OTP</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body fs-5">
+        ❌ Please check your OTP and try again.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>

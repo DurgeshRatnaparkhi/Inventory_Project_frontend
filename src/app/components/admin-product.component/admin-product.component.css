@@ -1,0 +1,142 @@
+
+.toggle-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.toggle-buttons button {
+  padding: 8px 16px;
+  border-radius: 5px;
+  border: 1.5px solid #0d6efd;
+  background: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.pagination .page-link {
+  border-radius: 20px !important;
+  margin: 0 5px;
+  border: 1px solid #ddd;
+  color: #444;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: #28a745;
+  border-color: #28a745;
+  color: white;
+  font-weight: bold;
+}
+
+.pagination .page-link:hover {
+  background-color: #f0f0f0;
+}
+
+
+.toggle-buttons button.active,
+.toggle-buttons button:hover {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0a58ca;
+}
+form {
+  font-family: 'Roboto', Arial, sans-serif;
+   background-color: #0d6efd;
+  color: rgb(9, 9, 9);
+  border-color: #181818;
+   border: 3px solid #3b82f6; /* bold blue border */
+  border-radius: 12px;        /* optional, keeps corners rounded */
+  padding: 24px;
+
+}
+
+form .form-label {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+form input.form-control,
+form textarea.form-control {
+  box-shadow: none;
+  border-radius: 4px;
+  border: 1.5px solid #ced4da;
+  transition: border-color 0.3s ease;
+}
+
+form input.form-control:focus,
+form textarea.form-control:focus {
+  border-color: #4285f4;
+  box-shadow: 0 0 5px rgba(66, 133, 244, 0.5);
+  outline: none;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  gap: 8px;
+}
+
+.page-arrow {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #666;
+  transition: background-color 0.3s;
+}
+
+.page-arrow:hover:not(:disabled) {
+  background-color: #f8f9fa;
+}
+
+.page-arrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-circle {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.page-circle.active {
+  background-color: #007bff;
+  border-color: #007bff;
+  color: white;
+}
+
+.page-circle:hover:not(.active):not(:disabled) {
+  background-color: #f8f9fa;
+}
+
+.page-circle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

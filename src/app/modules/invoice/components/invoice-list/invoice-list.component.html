@@ -1,0 +1,35 @@
+<div class="invoice-list">
+  <h3>All Invoices</h3>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Invoice No</th>
+        <th>Order No</th>
+        <th>Customer</th>
+        <th>Grand Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let invoice of invoices">
+        <td>{{ invoice.invoiceNo || 'N/A' }}</td>
+        <td>{{ invoice.orderNo }}</td>
+        <td>{{ invoice.customerName || invoice.supplierName }}</td>
+        <td>₹{{ invoice.grandTotal | number:'1.2-2' }}</td>
+        <td>{{ invoice.paymentStatus }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary" (click)="viewInvoice(invoice.orderId)">
+            View
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="selectedInvoiceId" class="invoice-detail mt-3">
+    <button class="btn btn-secondary mb-2" (click)="closeInvoiceView()">← Back to List</button>
+    <app-invoice-view [orderId]="selectedInvoiceId"></app-invoice-view>
+  </div>
+</div>

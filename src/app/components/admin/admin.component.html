@@ -1,0 +1,81 @@
+<!-- <div class="admin-container">
+    <div class="admin-header">
+      <div class="header-content">
+        <div>
+          <h1>👨‍💼 Admin Dashboard</h1>
+          <p>Manage registered users and system data</p>
+        </div>
+        <button class="btn logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  
+    <div class="admin-content">
+      <div class="stats-section">
+        <div class="stat-card">
+          <h3>Total Users</h3>
+          <p class="stat-number">{{ users.length }}</p>
+        </div>
+      </div>
+  
+      <div class="users-section">
+        <div class="section-header">
+          <h2>Registered Users</h2>
+          <div class="actions">
+            <button class="btn export-btn" (click)="exportData()">Export Data</button>
+            <button class="btn clear-btn" (click)="clearAllData()">Clear All Data</button>
+          </div>
+        </div>
+  
+        <div class="users-table" *ngIf="users.length > 0; else noUsers">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of users">
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                  <button class="btn-small view-btn" (click)="viewUser(user)">View</button>
+                  <button class="btn-small delete-btn" (click)="deleteUser(user.email)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+  
+        <ng-template #noUsers>
+          <div class="no-users">
+            <p>No users registered yet.</p>
+          </div>
+        </ng-template>
+      </div> -->
+  
+      <!-- User Details Modal -->
+      <!-- <div class="modal" *ngIf="selectedUser" (click)="closeModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3>User Details</h3>
+            <button class="close-btn" (click)="closeModal()">×</button>
+          </div>
+          <div class="modal-body" *ngIf="selectedUser">
+            <div class="user-details">
+              <div class="detail-row">
+                <strong>Name:</strong> {{ selectedUser.name }}
+              </div>
+              <div class="detail-row">
+                <strong>Email:</strong> {{ selectedUser.email }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   -->

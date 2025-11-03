@@ -1,0 +1,59 @@
+<div class="container py-4">
+  <h2 class="mb-4">🗂️ Admin - Manage Categories</h2>
+
+  <!-- Toggle Buttons -->
+  <div class="btn-group mb-4" role="group" aria-label="Toggle Category View">
+    <button type="button" class="btn btn-outline-primary" [class.active]="!showAddForm && !editMode"
+      (click)="showCategoryList()">
+      📋 View Categories
+    </button>
+    <button type="button" class="btn btn-outline-success" [class.active]="showAddForm" (click)="showAddCategoryForm()">
+      Add Category
+    </button>
+  </div>
+
+  <!-- Add New Category -->
+  <div *ngIf="showAddForm && !editMode" class="card p-3 mb-3 shadow-sm">
+    <div class="mb-3">
+      <label class="form-label">Category Name</label>
+      <input type="text" class="form-control" [(ngModel)]="newCategory.name" placeholder="Enter category name" />
+
+    </div>
+    <button class="btn btn-success" (click)="addCategory()">
+      ✅ Save Category
+    </button>
+  </div>
+
+  <!-- Edit Category -->
+  <div *ngIf="editMode" class="card p-3 mb-3 shadow-sm">
+    <div class="mb-3">
+      <label class="form-label">Category Name</label>
+      <input type="text" class="form-control" [(ngModel)]="categoryToEdit!.name" placeholder="Enter category name" />
+    </div>
+    <button class="btn btn-primary me-2" (click)="updateCategory()">💾 Update</button>
+    <button class="btn btn-outline-danger" (click)="cancelEdit()">✖ Cancel</button>
+  </div>
+
+  <!-- Category List -->
+  <div *ngIf="!showAddForm && !editMode" class="table-responsive">
+    <table class="table table-bordered table-striped shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cat of categories">
+          <td>{{ cat.id }}</td>
+          <td>{{ cat.name }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-warning me-2" (click)="startEdit(cat)">✏ Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteCategory(cat.id)">🗑 Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

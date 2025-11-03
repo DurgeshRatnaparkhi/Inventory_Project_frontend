@@ -1,0 +1,129 @@
+<div class="d-flex">
+  <!-- Sidebar -->
+  <nav class="sidebar bg-light p-3 shadow-sm">
+      <h5 class="welcomem"> Welcome, {{ userName }}</h5>
+    <ul class="nav flex-column">
+      <li class="nav-item mb-2">
+        <button class="btn btn-outline-primary w-100 mb-1" routerLink="/customer">
+          <i class="fas fa-users me-1"></i> Add Customers
+        </button>
+      </li>
+      <li class="nav-item mb-2">
+        <button class="btn btn-outline-success w-100 mb-1" routerLink="/order-form">
+          <i class="fas fa-clipboard-list me-1"></i> Order Form
+        </button>
+      </li>
+      <li class="nav-item mb-2">
+        <button class="btn btn-outline-warning w-100 mb-1" routerLink="/audit-log">
+          📜 History
+        </button>
+      </li>
+      <li class="nav-item mb-2">
+        <button class="btn btn-outline-secondary w-100 mb-1" type="button" (click)="customerList()">
+          View Customer
+        </button>
+      </li>
+<li class="nav-item mb-2">
+  <button class="btn btn-outline-info w-100 mb-1" routerLink="/payment-history">
+    💳 Payment History
+  </button>
+</li>
+
+      <li class="nav-item mt-4">
+        <button class="btn btn-danger w-100" (click)="logout()">
+          <i class="fas fa-sign-out-alt me-1"></i> Logout
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+   
+  <div class="main-content flex-grow-1 p-4">
+    <h2 class="mb-3">🏢 My Warehouses</h2>
+
+    <!-- If no warehouses found -->
+    <div *ngIf="warehouses.length === 0" class="alert alert-info">
+      No warehouses assigned to you.
+    </div>
+
+ <!-- Warehouses Table -->
+<div *ngIf="filteredWarehouses.length; else noWarehouses" class="table-responsive shadow-sm rounded border">
+  <table class="table table-striped table-hover align-middle mb-0">
+    <thead class="table-dark text-white">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Warehouse Name</th>
+        <th scope="col">Code</th>
+        <th scope="col">Location</th>
+        <th scope="col">City</th>
+        <th scope="col">State</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let w of filteredWarehouses; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td class="fw-semibold">{{ w.name }}</td>
+        <td>{{ w.code }}</td>
+        <td>{{ w.location }}</td>
+        <td>{{ w.city }}</td>
+        <td>{{ w.state }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm" (click)="showStockForWarehouse(w)">
+            View Stock
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #noWarehouses>
+  <div class="alert alert-info text-center">
+    No warehouses assigned to you.
+  </div>
+</ng-template>
+
+
+    <!-- Stock Table -->
+    <div *ngIf="selectedWarehouse as sw">
+      <h3>📦 Stock for {{ sw.name }}</h3>
+      
+      <li class="nav-item mb-2">
+        <button class="btn btn-outline-info w-100 mb-1" routerLink="/manager/products">
+          <i class="fas fa-list me-1"></i> Manage Products
+        </button>
+      </li>
+      
+      <div *ngIf="sw.stockEntries?.length; else noStock" class="table-responsive shadow-sm rounded border">
+        <table class="table table-bordered table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Product Name</th>
+              <th>SKU</th>
+              <th>Quantity</th>
+              <th>Available Stock</th>
+              <th>Price (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of sw.stockEntries || []; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ s.productName }}</td>
+              <td>{{ s.sku }}</td>
+              <td>{{ s.quantity }}</td>
+              <td>{{ s.availableStock }}</td>
+              <td>{{ s.price }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ng-template #noStock>
+      <p class="text-muted">No stock available for this warehouse.</p>
+    </ng-template>
+  </div>
+</div>

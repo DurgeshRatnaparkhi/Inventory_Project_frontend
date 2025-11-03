@@ -1,0 +1,120 @@
+/* === Form Wrapper === */
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Start vertically (better UX than centering) */
+  padding-top: 40px;       /* Some space from top */
+  min-height: 100vh;       /* Full screen height */
+  background-color: #f9f8fc; /* Very light lavender */
+}
+
+.form-card {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  width: 600px;              /* Extended width */
+  max-width: 90%;           
+  min-height: 500px;         /* Extended vertical space */
+}
+
+/* === Title === */
+.form-title {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #4b2d80; /* dark purple */
+  text-align: center;
+  font-weight: 600;
+}
+
+/* === Form Group === */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #4b2d80;
+}
+
+/* === Input === */
+.form-control {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+.form-control:focus {
+  border-color: #8e6cc4;
+  outline: none;
+  box-shadow: 0px 0px 5px rgba(142, 108, 196, 0.4);
+}
+
+/* === Buttons Row === */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-theme {
+  background-color: #8e6cc4;
+  border: none;
+  color: white;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 6px;
+  flex: 1;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-theme:hover {
+  background-color: #7b58b0;
+}
+
+.btn-cancel {
+  background-color: #8e6cc4;
+  border: none;
+  color: white;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 6px;
+  flex: 1;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-cancel:hover {
+  background-color: #7b58b0;
+}
+
+/* === Alerts === */
+.alert {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #d4edda; /* light green */
+  color: #155724;           /* dark green text */
+  border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+  background-color: #f8d7da; /* light red */
+  color: #721c24;           /* dark red text */
+  border: 1px solid #f5c6cb;
+}
+
+:host {
+  display: block;
+  padding-top: 20px; /* space from top since navbar is hidden */
+}

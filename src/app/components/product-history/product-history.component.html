@@ -1,0 +1,92 @@
+<div class="container">
+  <h2>Product History</h2>
+
+  <div *ngIf="loading" class="loading">
+    Loading product history...
+  </div>
+
+  <div *ngIf="!loading">
+    <div *ngIf="allHistory.length === 0" class="text-center mt-4">
+      <h5>No product history available.</h5>
+      <p class="text-muted">No records found for product history.</p>
+    </div>
+
+    <table class="table table-striped" *ngIf="allHistory.length > 0">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Name</th>
+          <th>SKU</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Category</th>
+          <th>Warehouse</th>
+          <th>Action</th>
+          <th>Modified By</th>
+          <th>Modified Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of paginatedHistory">
+          <td>{{ item.productId }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.sku }}</td>
+          <td>{{ item.description }}</td>
+          <td>{{ item.price }}</td>
+          <td>{{ item.stock }}</td>
+          <td>{{ item.categoryName }}</td>
+          <td>{{ item.warehouseName }}</td>
+          <td>{{ item.action }}</td>
+          <td>{{ item.modifiedBy }}</td>
+          <td>{{ formatDate(item.modifiedDate) }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Pagination Controls -->
+    <nav aria-label="Page navigation" *ngIf="allHistory.length > 0">
+      <ul class="pagination justify-content-center align-items-center">
+
+        <!-- Prev -->
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="prevPage()">Previous</button>
+        </li>
+
+        <!-- Page Numbers -->
+        <li class="page-item"
+            *ngFor="let i of [].constructor(totalPages); let idx = index"
+            [class.active]="idx + 1 === currentPage">
+          <button class="page-link" (click)="goToPage(idx + 1)">{{ idx + 1 }}</button>
+        </li>
+
+        <!-- Next -->
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button class="page-link" (click)="nextPage()">Next</button>
+        </li>
+
+        <!-- 🔎 Jump to Page -->
+        <li class="page-item ms-3">
+          <input type="number"
+                 [(ngModel)]="jumpPage"
+                 class="form-control form-control-sm"
+                 placeholder="Page #"
+                 min="1"
+                 [max]="totalPages"
+                 style="width: 80px;" />
+        </li>
+        <li class="page-item">
+          <button class="btn btn-sm btn-primary ms-2" (click)="jumpToPage()">Go</button>
+        </li>
+
+      </ul>
+    </nav>
+
+    <!-- Page Info -->
+    <div class="text-center text-muted small mt-2" *ngIf="allHistory.length > 0">
+      Page {{ currentPage }} of {{ totalPages }}
+    </div>
+
+    <button class="btn btn-danger" (click)="closeWindow()">Close</button>
+  </div>
+</div>

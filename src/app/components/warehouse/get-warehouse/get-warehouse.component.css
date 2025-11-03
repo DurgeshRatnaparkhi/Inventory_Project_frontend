@@ -1,0 +1,186 @@
+.table-wrapper {
+  padding: 20px;
+  background-color: #f9f8fc; /* light lavender background */
+}
+
+.table-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Header row style */
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.pagination {
+display: flex;
+justify-content: center;
+align-items: center;
+margin-top: 20px;
+gap: 10px;
+}
+
+.pagination .page-link {
+border-radius: 20px !important;
+margin: 0 5px;
+border: 1px solid #ddd;
+color: #444;
+}
+
+.pagination .page-item.active .page-link {
+background-color: #28a745;
+border-color: #28a745;
+color: white;
+font-weight: bold;
+}
+
+.pagination .page-link:hover {
+background-color: #f0f0f0;
+}
+
+
+.table-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4b2d80; /* dark purple */
+}
+
+/* Theme button (used for Create Warehouse and Update) */
+.btn-theme {
+  background-color: #8e6cc4;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-theme:hover {
+  background-color: #7b58b0;
+}
+
+/* Table header background */
+table thead tr {
+  background-color: #e6ddf5; /* light purple */
+}
+
+table thead th {
+  color: #4b2d80;
+  font-weight: 600;
+}
+
+/* Delete button (theme consistent but in red) */
+.btn-danger-theme {
+  background-color: #e06666; /* soft red */
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-danger-theme:hover {
+  background-color: #cc0000; /* darker red */
+}
+
+/* Align multiple action buttons in one row */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Success & error alerts */
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: #d4edda; /* light green */
+  color: #155724;           /* dark green text */
+  border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+  background-color: #f8d7da; /* light red */
+  color: #721c24;           /* dark red text */
+  border: 1px solid #f5c6cb;
+}
+
+/* Action buttons container */
+.action-buttons {
+  display: flex;
+  gap: 8px;           /* space between Update & Delete */
+  justify-content: flex-start; /* keep aligned to left */
+  flex-wrap: wrap;    /* responsive: stack on small screens */
+}
+
+/* Ensure buttons don't stretch weirdly */
+.action-buttons button {
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Header actions: search + button */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Search bar styling */
+.search-bar {
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 200px;
+}
+
+.search-bar:focus {
+  border-color: #8e6cc4;
+  outline: none;
+  box-shadow: 0px 0px 5px rgba(142, 108, 196, 0.4);
+}
+
+/* Existing alert styles ... */
+
+.alert-warning {
+  background-color: #fff3cd; /* light yellow */
+  color: #856404;           /* dark yellow text */
+  border: 1px solid #ffeeba;
+}
+
+/* Header row with search + button */
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Search bar styling */
+.search-bar {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  width: 220px;
+}
+
+.search-bar:focus {
+  border-color: #8e6cc4;
+  outline: none;
+  box-shadow: 0 0 5px rgba(142, 108, 196, 0.4);
+}

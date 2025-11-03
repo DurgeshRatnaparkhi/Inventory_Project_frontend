@@ -1,0 +1,35 @@
+/* Sidebar styling */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  position: fixed;
+  background-color: rgb(200, 173, 173);
+  color: rgb(8, 8, 8);
+}
+
+.main-content {
+  margin-left: 230px; /* same as sidebar width + spacing */
+}
+
+/* Button spacing and hover */
+.sidebar .btn {
+  text-align: left;
+  padding-left: 15px;
+  font-weight: 500;
+}
+
+.sidebar .btn:hover {
+  background-color: #747449;
+}
+
+/* Responsive: collapse sidebar on small screens */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-height: auto;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+}

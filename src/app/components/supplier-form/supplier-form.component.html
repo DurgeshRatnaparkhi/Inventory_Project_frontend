@@ -1,0 +1,90 @@
+
+<div class="form-center-wrapper position-relative">
+  <button class="btn btn-info history-btn position-absolute top-0 end-0 mt-2 me-2" (click)="goToHistory()">View Supplier's History</button>
+<form #supplierForm="ngForm"
+        (ngSubmit)="onSubmit(supplierForm)"
+        class="card form-card">
+<h2 class="mb-3">{{ supplier.id ? '✏️ Update Supplier' : ' Add Supplier' }}</h2>
+ 
+    <!-- Name -->
+<label>Name</label>
+<input
+      class="input"
+      type="text"
+      name="name"
+      [(ngModel)]="supplier.name"
+      required
+      minlength="2"
+      #name="ngModel"
+    />
+<div *ngIf="name.invalid && (name.touched || formSubmitted)" class="error">
+<span *ngIf="name.errors?.['required']">Enter supplier name</span>
+<span *ngIf="name.errors?.['minlength']">Minimum 2 characters required</span>
+</div>
+ 
+    <!-- Contact Person -->
+<label>Contact Person</label>
+<input
+      class="input"
+      type="text"
+      name="contact"
+      [(ngModel)]="supplier.contact"
+      required
+      #contact="ngModel"
+    />
+<div *ngIf="contact.invalid && (contact.touched || formSubmitted)" class="error">
+<span>Contact person is required</span>
+</div>
+ 
+    <!-- Email -->
+<label>Email</label>
+<input
+      class="input"
+      type="email"
+      name="email"
+      [(ngModel)]="supplier.email"
+      required
+      #email="ngModel"
+    />
+<div *ngIf="email.invalid && (email.touched || formSubmitted)" class="error">
+<span *ngIf="email.errors?.['required']">Enter email</span>
+<span *ngIf="email.errors?.['email']">Enter a valid email</span>
+</div>
+ 
+    <!-- Phone -->
+<label>Phone</label>
+<input
+      class="input"
+      type="text"
+      name="phone"
+      [(ngModel)]="supplier.phone"
+      required
+      pattern="^[0-9]{10}$"
+      #phone="ngModel"
+    />
+<div *ngIf="phone.invalid && (phone.touched || formSubmitted)" class="error">
+<span *ngIf="phone.errors?.['required']">Enter phone number</span>
+<span *ngIf="phone.errors?.['pattern']">Phone must be 10 digits</span>
+</div>
+
+ 
+ 
+ 
+    <!-- Messages -->
+<div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+ 
+    <!-- Buttons -->
+<div class="btn-row">
+<button class="btn btn-primary" type="submit">
+        {{ supplier.id ? 'Update Supplier' : 'Save Supplier' }}
+</button>
+<button class="btn btn-ghost" type="button" (click)="resetForm(supplierForm)">Cancel</button>
+<!-- <button class="btn btn-primary" type="button" (click)="supplierList()">
+  View Suppliers
+</button> -->
+ 
+</div>
+</form>
+</div>
+

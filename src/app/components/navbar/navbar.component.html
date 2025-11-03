@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <button class="back-button" (click)="goBack()" title="Go Back">⮜</button>
+  <div class="nav-container">
+    <div class="nav-logo">
+      <a routerLink="/home"> Inventory</a>
+    </div>
+
+    <div class="nav-menu">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/shop" routerLinkActive="active">Shop</a>
+      <a routerLink="/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </div>
+
+    <div class="nav-actions">
+      <input type="text" class="nav-search" placeholder="Search..." />
+      <!-- <a routerLink="/database-config" class="nav-icon" title="Database Config">
+        ⚙️
+      </a> -->
+      <a routerLink="/wishlist" class="nav-icon" title="Wishlist">
+        ❤️
+      </a>
+      <a routerLink="/cart" class="nav-icon" title="Cart">
+        🛒
+      </a>
+      <a routerLink="/login" class="nav-icon" title="Login">
+        Login
+      </a>
+    </div>
+  </div>
+</nav>

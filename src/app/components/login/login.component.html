@@ -1,0 +1,63 @@
+<div class="login-box">
+  <h2>Welcome to Login</h2>
+  <form #loginForm="ngForm" (ngSubmit)="login()" autocomplete="off">
+    
+    <div class="input-box">
+      <label>Email</label>
+      <input
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+        email
+        #emailCtrl="ngModel"
+        autocomplete="off"
+        [ngClass]="{'invalid-input': !email || (emailCtrl.invalid && emailCtrl.touched)}"
+      />
+      <div *ngIf="emailCtrl.invalid && emailCtrl.touched" class="error">
+        <span *ngIf="emailCtrl.errors?.['required']">Enter your email</span>
+        <span *ngIf="emailCtrl.errors?.['email']">Enter a valid email</span>
+      </div>
+    </div>
+
+    <div class="input-box">
+      <label>Password</label>
+      <div class="password-container">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          [(ngModel)]="password"
+          name="password"
+          required
+          minlength="6"
+          #passCtrl="ngModel"
+          autocomplete="off"
+          [ngClass]="{'invalid-input': !password || (passCtrl.invalid && passCtrl.touched)}"
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="togglePassword()"
+          [title]="showPassword ? 'Hide password' : 'Show password'"
+        >
+          {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+        </button>
+      </div>
+      <div *ngIf="passCtrl.invalid && passCtrl.touched" class="error">
+        <span *ngIf="passCtrl.errors?.['required']">Enter password</span>
+        <span *ngIf="passCtrl.errors?.['minlength']">Password must be at least 6 characters</span>
+      </div>
+    </div>
+
+    <button type="submit" class="login-btn" [disabled]="loginForm.invalid || isLoggingIn">
+      {{ isLoggingIn ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+  
+  <div class="additional-options">
+    <button class="forgot-password-btn" (click)="goToForget()">Forgot Password?</button>
+    <div class="divider">
+      <span>or</span>
+    </div>
+    <button class="register-btn" (click)="register()">Create New Account</button>
+  </div>
+</div>
